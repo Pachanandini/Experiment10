@@ -1,0 +1,36 @@
+
+name: CI Automation
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Run CI Pipeline
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Display Repository Information
+        run: |
+          echo "Repository checkout successful!"
+          echo "CI Automation Started"
+
+      - name: Check Project Files
+        run: |
+          echo "Listing project files:"
+          ls -la
+
+      - name: Run Python Version Check
+        run: |
+          python --version
+
+      - name: CI Pipeline Success
+        run: echo "CI Automation completed successfully!"
